@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crestline Church of the Nazarene · Crestline, Ohio</title>
+<meta name="description" content="A welcoming family of faith in the heart of Crestline, Ohio. Join us Sunday — come as you are." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f7f3ea;
+    --paper-2:#fffdf8;
+    --ink:#2a2d34;
+    --slate:#36456a;
+    --slate-deep:#26314d;
+    --slate-soft:#5e6b8c;
+    --gold:#b08828;
+    --gold-light:#d8c186;
+    --line:#e6ddca;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); background:var(--paper);
+    font-family:"Newsreader",Georgia,serif; font-size:18px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{ font-family:"Fraunces",serif; }
+  a{ color:var(--slate); }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:.5em; font-family:"Fraunces",serif; font-weight:600;
+    font-size:1rem; padding:.7em 1.4em; border-radius:999px; text-decoration:none; cursor:pointer;
+    border:1.5px solid transparent; transition:transform .15s ease, box-shadow .15s ease, background .2s;
+  }
+  .btn-gold{ background:var(--gold); color:#fff; box-shadow:0 6px 18px rgba(176,136,40,.28); }
+  .btn-gold:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(176,136,40,.36); }
+  .btn-ghost{ border-color:var(--slate); color:var(--slate); background:transparent; }
+  .btn-ghost:hover{ background:var(--slate); color:#fff; transform:translateY(-2px); }
+  .eyebrow{ font-family:"Fraunces",serif; font-weight:600; letter-spacing:.22em; text-transform:uppercase;
+            font-size:.74rem; color:var(--gold); }
+
+  /* ---- top nav ---- */
+  header.nav{ position:sticky; top:0; z-index:30; background:rgba(247,243,234,.86);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .nav-in{ display:flex; align-items:center; justify-content:space-between; padding:14px 28px; max-width:1080px; margin:0 auto; }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--slate-deep); }
+  .brand .seal{ width:34px; height:34px; flex:0 0 auto; }
+  .brand b{ font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; line-height:1.1; letter-spacing:.2px; }
+  .brand small{ display:block; font-family:"Newsreader",serif; font-size:.72rem; color:var(--slate-soft); letter-spacing:.04em; }
+  nav.links{ display:flex; gap:26px; align-items:center; }
+  nav.links a{ text-decoration:none; color:var(--slate); font-size:.96rem; }
+  nav.links a:hover{ color:var(--gold); }
+  nav.links .btn{ padding:.5em 1.1em; }
+  @media(max-width:760px){ nav.links a:not(.btn){ display:none; } }
+
+  /* ---- hero ---- */
+  .hero{ position:relative; overflow:hidden; }
+  .hero::before{ content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(80% 55% at 80% -5%, rgba(216,193,134,.35), transparent 60%),
+      radial-gradient(60% 50% at 0% 100%, rgba(54,69,106,.10), transparent 60%);
+  }
+  .hero-in{ position:relative; display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center;
+    padding:78px 0 70px; }
+  .hero h1{ font-weight:600; font-size:clamp(2.6rem,5.4vw,4.3rem); line-height:1.02; color:var(--slate-deep);
+    margin:.18em 0 .26em; letter-spacing:-.01em; }
+  .hero h1 em{ font-style:italic; color:var(--gold); }
+  .hero p.lede{ font-size:1.24rem; color:var(--slate); max-width:34ch; margin:0 0 1.6em; }
+  .hero .cta{ display:flex; gap:14px; flex-wrap:wrap; }
+  .hero-art{ position:relative; aspect-ratio:4/5; border-radius:14px; overflow:hidden;
+    border:1px solid var(--line); box-shadow:0 24px 60px rgba(38,49,77,.18);
+    background:
+      linear-gradient(180deg, #4a5a85 0%, #36456a 55%, #26314d 100%); }
+  /* stained-glass-ish window placeholder */
+  .window{ position:absolute; inset:0; display:grid; place-items:center; }
+  .window svg{ width:62%; height:auto; filter:drop-shadow(0 8px 24px rgba(0,0,0,.35)); }
+  .photo-note{ position:absolute; left:12px; bottom:12px; font-family:"Newsreader",serif; font-style:italic;
+    font-size:.74rem; color:rgba(255,255,255,.72); background:rgba(0,0,0,.22); padding:3px 9px; border-radius:6px; }
+  @media(max-width:840px){ .hero-in{ grid-template-columns:1fr; gap:30px; padding:54px 0; } .hero-art{ max-width:360px; } }
+
+  /* ---- section base ---- */
+  section{ padding:74px 0; }
+  .sec-head{ text-align:center; max-width:640px; margin:0 auto 44px; }
+  .sec-head h2{ font-weight:600; font-size:clamp(1.9rem,3.6vw,2.7rem); color:var(--slate-deep); margin:.25em 0 .2em; line-height:1.1; }
+  .sec-head p{ color:var(--slate-soft); font-size:1.1rem; margin:0; }
+
+  /* ---- service times ---- */
+  .times{ background:linear-gradient(180deg,var(--paper-2),#fbf6ea); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .time-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .time-card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:30px 26px; text-align:center;
+    box-shadow:0 10px 26px rgba(38,49,77,.06); position:relative; }
+  .time-card .ic{ width:40px; height:40px; margin:0 auto 12px; color:var(--gold); }
+  .time-card h3{ font-weight:600; font-size:1.22rem; color:var(--slate-deep); margin:.1em 0 .15em; }
+  .time-card .when{ font-family:"Fraunces",serif; font-weight:900; font-size:1.7rem; color:var(--gold); line-height:1; }
+  .time-card .sub{ color:var(--slate-soft); font-size:.96rem; margin-top:.4em; }
+  @media(max-width:760px){ .time-grid{ grid-template-columns:1fr; } }
+
+  /* ---- welcome / pastor ---- */
+  .welcome-in{ display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:center; }
+  .pastor-card{ aspect-ratio:1/1; border-radius:16px; overflow:hidden; border:1px solid var(--line);
+    background:linear-gradient(160deg,#e9dcb8,#cdb574 60%,#b08828); position:relative; display:grid; place-items:center;
+    box-shadow:0 20px 44px rgba(176,136,40,.2); }
+  .pastor-card .mono{ font-family:"Fraunces",serif; font-weight:900; font-size:4.4rem; color:rgba(255,255,255,.85); }
+  .pastor-card .cap{ position:absolute; bottom:0; left:0; right:0; padding:16px; background:linear-gradient(0deg,rgba(38,49,77,.85),transparent);
+    color:#fff; }
+  .pastor-card .cap b{ font-family:"Fraunces",serif; font-weight:600; display:block; }
+  .pastor-card .cap span{ font-size:.84rem; opacity:.85; }
+  .welcome blockquote{ margin:0; font-size:1.34rem; line-height:1.55; color:var(--ink); }
+  .welcome blockquote::first-letter{ }
+  .welcome .sig{ margin-top:1.1em; font-style:italic; color:var(--slate); font-size:1.06rem; }
+  @media(max-width:780px){ .welcome-in{ grid-template-columns:1fr; gap:28px; } .pastor-card{ max-width:280px; } }
+
+  /* ---- expect ---- */
+  .expect{ background:var(--slate-deep); color:#eee; }
+  .expect .sec-head h2{ color:#fff; } .expect .sec-head p{ color:#b9c2da; }
+  .expect-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .ex{ text-align:center; padding:10px; }
+  .ex .ic{ width:46px; height:46px; margin:0 auto 14px; color:var(--gold-light); }
+  .ex h3{ color:#fff; font-weight:600; font-size:1.16rem; margin:.1em 0 .35em; }
+  .ex p{ color:#c3cbe0; font-size:1rem; margin:0; }
+  @media(max-width:760px){ .expect-grid{ grid-template-columns:1fr; gap:20px; } }
+
+  /* ---- watch live ---- */
+  .live-in{ display:flex; align-items:center; justify-content:space-between; gap:30px;
+    background:linear-gradient(120deg,#fff,#fbf4e6); border:1px solid var(--line); border-radius:18px;
+    padding:38px 40px; box-shadow:0 16px 40px rgba(38,49,77,.08); flex-wrap:wrap; }
+  .live-in h2{ margin:.1em 0 .2em; color:var(--slate-deep); font-weight:600; font-size:1.9rem; }
+  .live-in p{ margin:0; color:var(--slate-soft); max-width:42ch; }
+  .live-dot{ display:inline-block; width:9px; height:9px; border-radius:50%; background:#c0392b; margin-right:7px;
+    box-shadow:0 0 0 0 rgba(192,57,43,.5); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(192,57,43,.5)} 70%{box-shadow:0 0 0 10px rgba(192,57,43,0)} 100%{box-shadow:0 0 0 0 rgba(192,57,43,0)} }
+
+  /* ---- visit / contact ---- */
+  .visit-in{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:stretch; }
+  .map{ border-radius:16px; overflow:hidden; border:1px solid var(--line); min-height:300px; position:relative;
+    background:
+      repeating-linear-gradient(0deg, #ede7d6 0 24px, #f3eee0 24px 48px),
+      repeating-linear-gradient(90deg, rgba(54,69,106,.05) 0 24px, transparent 24px 48px); }
+  .map .pin{ position:absolute; top:50%; left:50%; transform:translate(-50%,-100%); color:var(--gold); width:48px; height:48px;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.2)); }
+  .map .road{ position:absolute; inset:0; }
+  .visit-info h2{ color:var(--slate-deep); font-weight:600; font-size:2rem; margin:0 0 .4em; }
+  .info-row{ display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px dotted var(--line); }
+  .info-row .ic{ width:24px; height:24px; color:var(--gold); flex:0 0 auto; margin-top:3px; }
+  .info-row b{ font-family:"Fraunces",serif; font-weight:600; color:var(--slate-deep); display:block; }
+  .info-row a{ text-decoration:none; }
+  .info-row a:hover{ color:var(--gold); }
+  .visit-info .btn{ margin-top:22px; }
+  @media(max-width:780px){ .visit-in{ grid-template-columns:1fr; } }
+
+  /* ---- footer ---- */
+  footer{ background:var(--slate-deep); color:#cdd4e6; padding:50px 0 30px; text-align:center; }
+  footer .seal{ width:42px; height:42px; margin:0 auto 14px; }
+  footer h3{ color:#fff; font-weight:600; font-size:1.4rem; margin:0 0 .2em; }
+  footer p{ margin:.2em 0; font-size:.96rem; }
+  footer a{ color:var(--gold-light); text-decoration:none; }
+  footer .rule{ width:60px; height:2px; background:var(--gold); margin:18px auto; border-radius:2px; }
+  footer .fine{ color:#8a93b0; font-size:.8rem; margin-top:20px; }
+
+  /* reveal on load */
+  .reveal{ opacity:0; transform:translateY(16px); animation:rise .8s ease forwards; }
+  @keyframes rise{ to{ opacity:1; transform:none; } }
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}.d4{animation-delay:.46s}
+</style>
+</head>
+<body>
+
+<!-- seal svg reused -->
+<svg width="0" height="0" style="position:absolute"><symbol id="seal" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M24 11v26M16 19h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/>
+</symbol></svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <svg class="seal" style="color:var(--gold)"><use href="#seal"/></svg>
+      <span><b>Crestline Church of the Nazarene</b><small>Crestline, Ohio · Est. faith, family &amp; grace</small></span>
+    </a>
+    <nav class="links">
+      <a href="#welcome">Welcome</a>
+      <a href="#times">Service Times</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-gold" href="https://www.facebook.com/CrestlineNazarene/" target="_blank" rel="noopener"><span class="live-dot"></span>Watch Live</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow reveal d1">Welcome home</span>
+      <h1 class="reveal d2">A church family in the <em>heart</em> of Crestline.</h1>
+      <p class="lede reveal d3">Wherever you are on your journey of faith, there's a seat for you here.
+        Come as you are this Sunday — you'll leave knowing you belong.</p>
+      <div class="cta reveal d4">
+        <a class="btn btn-gold" href="#visit">Plan Your Visit</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/CrestlineNazarene/" target="_blank" rel="noopener">Watch a Service</a>
+      </div>
+    </div>
+    <div class="hero-art reveal d3">
+      <div class="window">
+        <svg viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7c95a"/><stop offset="1" stop-color="#b9892a"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb6d6"/><stop offset="1" stop-color="#3f6f97"/></linearGradient>
+            <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a7a"/><stop offset="1" stop-color="#a64b3d"/></linearGradient>
+          </defs>
+          <path d="M10 60 Q60 0 110 60 V172 Q110 178 104 178 H16 Q10 178 10 172 Z" fill="#1a2238" stroke="#d8c186" stroke-width="2"/>
+          <path d="M16 64 Q60 12 104 64 V120 H16 Z" fill="url(#g2)" opacity=".9"/>
+          <rect x="16" y="120" width="40" height="52" fill="url(#g1)" opacity=".92"/>
+          <rect x="64" y="120" width="40" height="52" fill="url(#g3)" opacity=".92"/>
+          <path d="M60 80 V150 M40 105 H80" stroke="#f7f3ea" stroke-width="4" stroke-linecap="round"/>
+          <path d="M16 64 Q60 12 104 64" fill="none" stroke="#d8c186" stroke-width="2"/>
+          <line x1="60" y1="64" x2="60" y2="172" stroke="#d8c186" stroke-width="1.4" opacity=".7"/>
+          <line x1="16" y1="120" x2="104" y2="120" stroke="#d8c186" stroke-width="1.4" opacity=".7"/>
+        </svg>
+      </div>
+      <span class="photo-note">Your church photo goes here</span>
+    </div>
+  </div>
+</section>
+
+<!-- WELCOME / PASTOR -->
+<section id="welcome">
+  <div class="wrap welcome-in">
+    <div class="pastor-card">
+      <span class="mono">BW</span>
+      <div class="cap"><b>Pastor Bob Weaver</b><span>Lead Pastor · four decades in ministry</span></div>
+    </div>
+    <div class="welcome">
+      <span class="eyebrow">A word of welcome</span>
+      <blockquote>"There are no strangers here — only friends we haven't met yet. Come worship with us,
+        and find a family that will walk with you through every season of life."</blockquote>
+      <div class="sig">— Pastor Bob Weaver, Crestline Church of the Nazarene</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE TIMES -->
+<section id="times" class="times">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Join us this week</span><h2>Service Times</h2>
+      <p>Doors open early — stay for coffee and conversation after.</p></div>
+    <div class="time-grid">
+      <div class="time-card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v6c0 4.5-3.4 7.3-8 8-4.6-.7-8-3.5-8-8V7l8-4z"/><path d="M12 8v6m-3-3h6" stroke-linecap="round"/></svg>
+        <h3>Sunday School</h3><div class="when">9:30 AM</div><div class="sub">Classes for all ages</div>
+      </div>
+      <div class="time-card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M5 22V10l7-5 7 5v12M9 22v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Sunday Worship</h3><div class="when">10:30 AM</div><div class="sub">Music, message &amp; community</div>
+      </div>
+      <div class="time-card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2 6 4-14 2 8h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Wednesday</h3><div class="when">6:30 PM</div><div class="sub">Bible study &amp; prayer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT TO EXPECT -->
+<section class="expect">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow" style="color:var(--gold-light)">Your first visit</span><h2>What to Expect</h2>
+      <p>New here? Here's what a Sunday with us looks like.</p></div>
+    <div class="expect-grid">
+      <div class="ex">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V10l9-7 9 7v11M9 21v-6a3 3 0 016 0v6"/></svg>
+        <h3>Come as you are</h3><p>Jeans or your Sunday best — you'll fit right in. No dress code, just open doors.</p>
+      </div>
+      <div class="ex">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 11a4 4 0 100-8 4 4 0 000 8M21 21v-2a4 4 0 00-3-3.9"/></svg>
+        <h3>Friendly faces</h3><p>Someone will greet you at the door and help you find your way — and a seat.</p>
+      </div>
+      <div class="ex">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 7c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+        <h3>Kids are welcome</h3><p>Little ones are a joy, not a distraction. Children's ministry runs during worship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WATCH LIVE -->
+<section>
+  <div class="wrap">
+    <div class="live-in">
+      <div>
+        <span class="eyebrow"><span class="live-dot"></span>Online with us</span>
+        <h2>Can't make it in person?</h2>
+        <p>Worship with us from home. We stream our Sunday services live — perfect for our homebound
+          and shut-in members, travelers, and anyone exploring faith.</p>
+      </div>
+      <a class="btn btn-gold" style="font-size:1.1rem;padding:.9em 1.8em" href="https://www.facebook.com/CrestlineNazarene/" target="_blank" rel="noopener">Watch Live on Facebook →</a>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="times" style="background:linear-gradient(180deg,#fbf6ea,var(--paper-2))">
+  <div class="wrap visit-in">
+    <div class="map">
+      <svg class="road" preserveAspectRatio="none" viewBox="0 0 400 320"><path d="M0 200 H400 M200 0 V320" stroke="#d8c186" stroke-width="6" opacity=".5"/></svg>
+      <svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>
+    </div>
+    <div class="visit-info">
+      <span class="eyebrow">We'd love to meet you</span>
+      <h2>Visit Us</h2>
+      <div class="info-row">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <div><b>Find us</b>500 E. Main St, Crestline, OH 44827</div>
+      </div>
+      <div class="info-row">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8 9.6a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg>
+        <div><b>Call us</b><a href="tel:+14196831700">(419) 683-1700</a></div>
+      </div>
+      <div class="info-row">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <div><b>Email</b><a href="mailto:church@rrohio.com">church@rrohio.com</a></div>
+      </div>
+      <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=500+E+Main+St+Crestline+OH+44827" target="_blank" rel="noopener">Get Directions →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <svg class="seal" style="color:var(--gold-light)"><use href="#seal"/></svg>
+    <h3>Crestline Church of the Nazarene</h3>
+    <p>500 E. Main St, Crestline, OH 44827 · <a href="tel:+14196831700">(419) 683-1700</a></p>
+    <p><a href="https://www.facebook.com/CrestlineNazarene/" target="_blank" rel="noopener">Find us on Facebook</a></p>
+    <div class="rule"></div>
+    <p style="font-style:italic;color:#aeb6d0">"Come unto me, all ye that labour and are heavy laden, and I will give you rest." — Matthew 11:28</p>
+    <p class="fine">© Crestline Church of the Nazarene · Sample site by Everlight Digital</p>
+  </div>
+</footer>
+
+</body>
+</html>
